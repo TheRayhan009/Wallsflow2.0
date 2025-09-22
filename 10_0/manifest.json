@@ -1,0 +1,27 @@
+{
+   "action": {
+      "default_popup": "src/html/popup.html",
+      "default_title": "New Tab"
+   },
+   "author": "Caen",
+   "background": {
+      "service_worker": "background.js"
+   },
+   "chrome_url_overrides": {
+      "newtab": "src/html/newtabpage.html"
+   },
+   "default_locale": "en",
+   "description": "__MSG_extDescription__",
+   "icons": {
+      "128": "src/images/icon128.png",
+      "16": "src/images/icon16.png",
+      "48": "src/images/icon48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAheD91BHTa4wixIDIJPpcteSWY3/qY+knhaOru6IztPrE3GDFuYeNNyP6p6TqZNbg7cgw16ZmUKCwPrhbjwj6Pt6VRwcgwTy6GyMf0NmqOd4hUR4Qy8UuhNomggASmDPmoN5GIa9qe0SZ00eipK6w+5Q2/Y/YqJuUzsX7uwCArcWLfOgFQ4Vzwo6eM7EZWhJnZkesm+L1UgO16Eid4vCrT/oEXo5I1ynweA443YFGPrLnPdEqp8qoTPL7xmXln6QRCF1kJKqPVrK2V4Fwax8F3G2d3d4lNbuvDhLrDI4zkHo2YdDRJ+5RqvHMcuLOn0fMvqbJ7+WvFVF8UFyKvJ8ZWQIDAQAB",
+   "manifest_version": 3,
+   "name": "__MSG_extName__",
+   "permissions": [ "storage", "search" ],
+   "short_name": "wallsflow",
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "10"
+}

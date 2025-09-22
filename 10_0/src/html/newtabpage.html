@@ -1,0 +1,116 @@
+    <!-- Greeting message at top center -->
+    <div id="greeting-message" class="greeting-message"></div>
+    <!-- Motivational quote at bottom center -->
+    <div id="quote-widget" class="quote-widget"></div>
+    <!-- Temperature widget in top right corner -->
+    <div id="temperature-widget" class="temperature-widget temp-top-right">
+        <span id="temperature-location">Feni, BD</span>
+        <span id="temperature-value">--°C</span>
+        <span id="temperature-indicator" title="Day or Night" style="margin-left:8px; font-size:1.2em; vertical-align:middle;">🌗</span>
+        <span id="weather-icon" style="margin-left:8px; font-size:1.3em; vertical-align:middle;">⛅</span>
+        <div id="weather-details" style="font-size:0.95em; margin-top:2px;">
+            <span id="humidity-value">--%</span> humidity,
+            <span id="wind-value">-- km/h</span> wind
+        </div>
+    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/short.css">
+    <link rel="stylesheet" href="../css/jqui.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <script src="../js/jquery-3.7.1.min.js"></script>
+	<script src="../js/jqui.js"></script>
+</head>
+<body style="background-color: rgb(19, 21, 22)">
+
+    <div id="background" class="bg"></div>
+    
+    <div id="nav-container" class="side-nav-container">
+        <div id="open_close" class="open-close">
+            <svg xmlns="http://www.w3.org/2000/svg" id="gear" class="icon icon-tabler icon-tabler-settings" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#818181" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+<svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-bar-to-left"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 12l10 0" /><path d="M10 12l4 4" /><path d="M10 12l4 -4" /><path d="M4 4l0 16" /></svg>
+            </svg>
+        </div>
+        <div id="mySidenav" class="sidenav" status="closed">
+            <div id="manage_video">
+                <div id="add_video" class="settings">
+                    <p id="add_video_file" class="add_video_button">Upload Wallpaper</p>
+                 </div>
+            </div>
+                <!-- Aici adaugi butonul -->
+<div id="toggle-shortcuts-container">
+    <button id="toggle-shortcuts" class="modern-button">Hide Shortcuts</button>
+</div>
+        </div>
+    </div>
+    
+
+<!-- Push container -->
+<div id="push-container" class="push hide">
+    <span class="push-message"></span>
+    <span class="push-close">×</span>a
+</div>
+
+
+
+<div class="tile-container">
+    <div id="LogoContainer">
+        
+    </div>
+    <div id="searchBar">
+ 
+        <input type="text" id="searchInput" placeholder="Search the Web">
+        <span id="searchTrigger" class="material-symbols-outlined"> search </span>
+    </div>
+
+
+    <!-- Clock widget in top left corner -->
+    <div id="datetime-widget" class="datetime-widget clock-top-left">
+        <span id="current-date"></span>
+        <span id="current-time"></span>
+    </div>
+
+    <div id="blurOverlay"></div>
+</div>
+        </div>
+  <div id="shortcuts-container">
+    <div id="shortcuts">
+        <!-- Shortcut-ul pentru adăugare -->
+        <div id="add-shortcut" class="shortcut add-shortcut">
+            <span>+</span>
+        </div>
+    </div>
+</div>
+
+<!-- Formular pentru adăugare/editare -->
+<div id="shortcut-form-container" class="hidden">
+    <div id="shortcut-form-wrapper">
+        <div class="form-header">
+            <h3 id="form-title">Add Shortcut</h3>
+            <button type="button" id="close-shortcut" class="close-button">&times;</button>
+        </div>
+        <form id="shortcut-form">
+            <input type="text" id="shortcut-name" placeholder="Website Name" required />
+            <input type="url" id="shortcut-url" placeholder="Website URL" required />
+            <button type="submit" class="modern-button">Save</button>
+            <button type="button" id="delete-shortcut" class="modern-button danger" style="display: none;">Delete</button>
+        </form>
+    </div>
+</div>
+
+
+    </div>    
+    <script src="../js/script.js"></script>
+    <script src="../js/short.js"></script>
+</body>
+</html>

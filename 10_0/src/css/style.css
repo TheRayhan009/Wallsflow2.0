@@ -1,0 +1,559 @@
+/* Greeting message styles */
+.greeting-message {
+	position: fixed;
+	top: 18px;
+	left: 50%;
+	transform: translateX(-50%);
+	color: #fff;
+	font-family: 'Poppins', sans-serif;
+	font-size: 1.5em;
+	font-weight: 600;
+	background: rgba(0,0,0,0.18);
+	padding: 8px 24px;
+	border-radius: 8px;
+	z-index: 10;
+	letter-spacing: 1px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Motivational quote styles */
+.quote-widget {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	transform: translateX(-50%);
+	color: #fff;
+	font-family: 'Poppins', sans-serif;
+	font-size: 1.1em;
+	background: rgba(0,0,0,0.18);
+	padding: 10px 24px;
+	border-radius: 8px;
+	z-index: 10;
+	text-align: center;
+	max-width: 80vw;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+/* Temperature widget styles */
+.temperature-widget {
+	color: #fff;
+	font-family: 'Poppins', sans-serif;
+	font-size: 1.1em;
+	background: rgba(0,0,0,0.25);
+	padding: 8px 16px;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+	z-index: 10;
+}
+.temp-top-right {
+	position: fixed;
+	top: 18px;
+	right: 18px;
+	text-align: right;
+}
+#temperature-location {
+	display: block;
+	font-weight: 500;
+	font-size: 1em;
+}
+#temperature-value {
+	display: block;
+	font-size: 1.3em;
+	font-weight: 700;
+	margin-top: 2px;
+}
+/* Clock widget styles */
+.datetime-widget {
+	color: #fff;
+	font-family: 'Poppins', sans-serif;
+	font-size: 1.1em;
+	letter-spacing: 1px;
+	background: rgba(0,0,0,0.25);
+	padding: 8px 16px;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+	z-index: 10;
+}
+.clock-top-left {
+	position: fixed;
+	top: 18px;
+	left: 18px;
+	text-align: left;
+}
+#current-date {
+	display: block;
+	font-weight: 500;
+	font-size: 1em;
+}
+#current-time {
+	display: block;
+	font-size: 1.3em;
+	font-weight: 700;
+	margin-top: 2px;
+}
+*,
+*::before,
+*::after,
+*:focus {
+	border: none;
+	box-sizing: border-box;
+	color: inherit;
+	font-family: "Poppins", sans-serif;
+	margin: 0;
+	padding: 0;
+	outline: none;
+	text-decoration: none;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+:root {
+	--text: #fff;
+	--bg: #fff2;
+	/* --bg: #0002; */
+	/* --bg: linear-gradient(to right, #fff2, #0001, #0001, #fff2); */
+	--bg2: #fff4;
+}
+
+a:hover {
+	cursor: pointer;
+}
+
+html,
+body {
+	--scale: 0.9;
+	margin: 0;
+	height: 100%;
+	overflow: hidden;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+	display: none;
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: rgba(75, 75, 75, 1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background-color: rgba(95, 95, 95, 1);
+}
+
+.material-symbols-outlined {
+	font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0,
+		"opsz" calc(20 * var(--scale));
+}
+
+/* SEARCH BAR OLD */
+
+.bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+}
+
+.bg video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw; /* Lățime completă a ferestrei */
+    height: 100vh; /* Înălțime completă a ferestrei */
+    object-fit: cover; /* Asigură păstrarea proporțiilor */
+    z-index: -1; /* Plasează video-ul în spate */
+}
+
+.info-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: flex-start; /* Aliniere verticală la începutul containerului */
+    justify-content: flex-start; /* Aliniere orizontală la începutul containerului */
+    height: auto; /* Sau orice înălțime dorită */
+    width: auto;  /* Sau orice lățime dorită */
+}
+
+.manager-container {
+	position: absolute;
+	display: flex;
+	height: 100%;
+	width: 100%;
+	align-items: self-end;
+	justify-content: flex-end;
+}
+
+.tile-container {
+	position: relative;
+	display: flex;
+	height: 100%;
+	width: 100%;
+	align-items: center;
+	justify-content: center;
+}
+
+#tile_group {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	display: flex;
+	flex-wrap: wrap;
+	padding: 15px 0px 15px 0px;
+	border-radius: 8px 8px 8px 8px;
+	width: 50%;
+	max-width: 500px;
+	min-width: 200px;
+	justify-content: space-evenly;
+	justify-items: center;
+	align-content: center;
+	align-items: center;
+	background-color: rgba(25, 25, 25, 0.1);
+
+	transition: background-color 1s;
+}
+
+.tile {
+	margin: 5px;
+	border-radius: 8px;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+	width: 75px;
+	height: 75px;
+	justify-content: center;
+	justify-items: center;
+	align-content: center;
+	align-items: center;
+	text-decoration: none;
+
+	filter: opacity(0.3) grayscale(1);
+	transition: filter 0.5s ease-out 0.1s;
+}
+
+#tile_group:hover {
+	transition: background-color 1s;
+	background-color: rgba(25, 25, 25, 0.5);
+}
+
+.tile:hover {
+	transition: filter 0s ease-out 0s;
+	filter: opacity(1);
+}
+
+.tile span {
+	margin-top: 5px;
+	color: white;
+	/* text-transform: capitalize; */
+}
+
+#mainVideo {
+	opacity: 0;
+	filter: blur(10px);
+	transition: filter 2s, opacity 0.5s;
+}
+
+#removing {
+	filter: opacity(1);
+	transition: all 1s;
+}
+
+#info {
+	display: flex;
+	/* position: absolute; */
+	user-select: none;
+	flex-wrap: wrap;
+	flex-direction: column;
+	margin: 25px;
+	border-radius: 8px;
+	text-decoration: none;
+	z-index: 1;
+	background: var(--bg);
+    backdrop-filter: blur(calc(12px* var(--scale)));
+	filter: opacity(0.5);
+	transition: filter 0.5s;
+}
+
+#info:hover {
+	filter: opacity(1);
+}
+
+#info_top,
+#info_bot {
+	display: inline;
+	margin: 0px;
+	padding: 5px 20px 5px 20px;
+	color: white;
+	filter: grayscale(1);
+}
+
+#info_top {
+	padding: 5px 20px 0px 20px;
+	font-size: 1.5em;
+	text-transform: uppercase;
+}
+
+.icon-tabler-settings {
+	transition: 0.5s;
+	padding: 6px;
+}
+
+#info_bot {
+	padding: 0px 20px 10px 20px;
+	font-size: 1.2em;
+}
+.side-nav-container {
+	position: absolute;
+	display: flex;
+	height: 100%;
+	width: 100%;
+	align-items: flex-end;
+	justify-content: flex-end;
+}
+
+.sidenav {
+	display: flex;
+	flex-direction: column; /* Schimbarea direcției în coloană */
+	height: 100%;
+	width: 350px;
+	transform: translateX(350px);
+	z-index: 2;
+	background: var(--bg);
+    backdrop-filter: blur(calc(12px * var(--scale)));
+	overflow-x: hidden;
+	transition: 0.5s;
+}
+
+/* Stilurile pentru secțiunea suplimentară */
+.additional-section {
+	flex: 1; /* Ocupă spațiul disponibil */
+	background: #f0f0f0; /* Culorile pot fi modificate la alegere */
+	padding: 10px;
+}
+
+.main-section {
+	flex: 2; /* Poate fi ajustat pentru a obține dimensiunea dorită */
+	padding: 10px;
+}
+
+.open-close {
+	cursor: pointer;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+	margin: 0px 0px 25px 0px;
+	border-radius: 8px 0px 0px 8px;
+	background: var(--bg);
+    backdrop-filter: blur(calc(12px* var(--scale)));
+	transform: translateX(350px);
+	filter: opacity(0.6);
+	transition: 0.5s;
+	z-index: 2;
+}
+
+.open-close:hover {
+	filter: opacity(1);
+}
+.open-close:hover .icon {
+	stroke: #f7f7f7;
+}
+
+#manage_video {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 0px 10px 17.5px 10px;
+	width: 100%;
+	align-items: center;
+	justify-content: flex-start;
+}
+.settings {
+	display: flex;
+	position: relative;
+	user-select: none;
+	cursor: pointer;
+	overflow: hidden;
+	margin: 10px 0 0 0;
+	height: 75px;
+	width: 100%;
+	flex-wrap: wrap;
+	flex-direction: column;
+	border-radius: calc(15px * var(--scale));
+ 	align-items: center;
+	justify-content: center;
+	transform-origin: bottom;
+	transition: transform 0.2s, height 0.3s;
+}
+
+.settings:active {
+	transition: transform 0.1s;
+	transform: scale(0.95);
+}
+
+#gear {
+	transition: transform 0.5s;
+}
+
+.video_hide {
+	display: none;
+	width: 100%;
+}
+
+#video_sett {
+	width: 100%;
+}
+
+.settings_button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	overflow-wrap: anywhere;
+	width: 100%;
+	height: 100%;
+	color: rgba(225, 225, 225);
+	font-size: 1em;
+	text-align: center;
+	background-color: rgba(0, 0, 0, 0.3);
+	transition: all 0.5s;
+}
+
+.add_video_button {
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: all 0.3s ease-in-out;
+}
+
+.add_video_button:hover {
+	transition: transform 0.5s;
+	/* font-size: 1.7em; */
+ 	color: white;
+	background-color: rgba(10, 10, 10, 1);
+	transform: translateY(-2px);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+/* PUSH WARNING - Container Styles */
+.push {
+	position: fixed;
+	bottom: 24px;
+	left: 24px;
+	transform: none; /* Elimină centrare orizontală */
+	z-index: 9999;
+	background: #e0f2f1;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+	border-radius: 8px;
+	color: #333;
+	max-width: 90%;
+	width: 350px;
+	padding: 12px 16px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	opacity: 0;
+	transform: translateY(20px); /* ușoară animație de urcare */
+	transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+/* Show Push Notification */
+.push.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hide Push Notification */
+.push.hide {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+/* Icon and Close Button */
+.push-close {
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0.7;
+    margin-left: 10px;
+    transition: opacity 0.3s ease;
+}
+
+.push-close:hover {
+    opacity: 1;
+}
+
+/* Success Notification Styles */
+.push-success {
+    background: #e0f7fa; /* Lighter teal */
+    color: #004d40; /* Darker teal for text */
+}
+
+.push-success .push-close {
+    color: #004d40;
+}
+
+/* Error Notification Styles */
+.push-error {
+    background: #ffebee; /* Light red */
+    color: #b71c1c; /* Darker red for text */
+}
+
+.push-error .push-close {
+    color: #b71c1c;
+}
+
+/* Responsive Design Adjustments */
+@media (max-width: 768px) {
+    .push {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .push {
+        width: 90%; /* Almost full width on small screens */
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+}
+
+
+.settings_button:hover {
+	transition: transform 0.5s;
+	transform: scale(1.5);
+	color: rgba(255, 0, 0, 1);
+	background-color: rgba(50, 0, 0, 0.8);
+}
+.bottom-button {
+    background-color: #007bff;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+}
+
+#bottom_buttons_container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+ 
+
+ 

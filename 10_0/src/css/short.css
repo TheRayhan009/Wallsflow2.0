@@ -1,0 +1,520 @@
+/* ========================SEARCH BAR =================== */
+
+#LogoContainer {
+    position: absolute; /* Permite poziționarea exactă folosind top și left */
+    top: 40vh; /* Ajustează valoarea după cum dorești */
+    left: 50vw; /* Ajustează valoarea după cum dorești */
+    transform: translate(-50%, -50%); /* Centrează logo-ul în poziția specificată */
+    text-align: center; /* Centrează logo-ul în interiorul containerului */
+    z-index: 10; /* Asigură că logo-ul este deasupra altor elemente */
+}
+
+#wLogo {
+    max-width: 150px; /* Ajustează dimensiunea logo-ului */
+    height: auto; /* Păstrează proporțiile logo-ului */
+	filter: opacity(0.5);
+	transition: filter 0.5s;
+}
+
+#wLogo:hover {
+	filter: opacity(1);
+}
+
+/* Stiluri pentru bara de căutare */
+#searchBar {
+    align-items: center;
+    border-radius: calc(100px * var(--scale));
+    display: flex;
+    font-size: calc(20px * var(--scale));
+    height: calc(56px * var(--scale));
+    justify-content: center;
+    margin-inline: auto;
+    outline: none;
+    overflow: hidden;
+    position: absolute;
+    top: 50vh;
+    left: 50vw;
+    transform: translateX(-50%);
+    transition: backdrop-filter 0.3s ease-in-out;
+    width: calc(720px * var(--scale));
+    max-width: 90vw;
+    z-index: 10; /* Asigură că bara de căutare este deasupra shortcuturilor */
+}
+
+#searchBar * {
+    background: var(--bg);
+    backdrop-filter: blur(calc(4px * var(--scale)));
+    color: var(--text);
+}
+
+#searchBar span,
+#searchBar img {
+    border-radius: 100px;
+    padding: calc(10px * var(--scale));
+    align-items: center;
+    aspect-ratio: 1;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    height: calc(56px * var(--scale));
+}
+
+#searchBar img {
+    border: 2px solid var(--bg);
+    cursor: default;
+}
+
+#searchBar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(56px * var(--scale)); /* Dimensiunea pătratului */
+    height: calc(56px * var(--scale)); /* Dimensiunea pătratului */
+    background-color: rgba(0, 0, 0, 0.1); /* Fundal negru puțin transparent */
+    border-radius: 50%; /* Colțuri rotunjite pentru fundalul pătrat */
+    margin-right: calc(8px * var(--scale)); /* Spațiu între fundalul pătrat și input */
+    text-decoration: none; /* Elimină sublinierea implicită a link-ului */
+    padding: calc(8px * var(--scale)); /* Asigură centrare și dimensiuni consistente */
+    box-sizing: border-box; /* Asigură că padding-ul este inclus în dimensiuni */
+    transition: background-color 0.2s, box-shadow 0.2s; /* Efect de tranziție mai rapidă pentru culoarea fundalului și umbrire */
+}
+
+#searchBar a:hover {
+    background-color: rgba(0, 0, 0, 0.3); /* Schimbă culoarea fundalului la trecerea peste imagine */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Adaugă o umbrire mai pronunțată */
+}
+
+#searchBar span {
+    border-radius: 0 10px 10px 0;
+    border: 2px solid var(--bg);
+    border-left: 0;
+    transition: scale 0.3s ease-in-out;
+}
+
+#searchBar span:hover {
+    background: transparent;
+}
+
+#searchInput {
+    border-radius: 10px 0 0 10px;
+    border: 2px solid var(--bg);
+    border-right: 0;
+    font-size: calc(18px * var(--scale));
+    height: calc(56px * var(--scale));
+    margin-left: calc(8px * var(--scale));
+    outline: none;
+    padding: calc(8px * var(--scale)) calc(24px * var(--scale));
+    width: calc(calc(100% - 112px) * var(--scale));
+    max-width: calc(100% - 112px);
+}
+
+#searchInput::placeholder {
+    color: var(--text);
+}
+
+/* Overlay-ul pentru blur și întunecare */
+#blurOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: blur(0); /* Fără blur inițial */
+    background-color: rgba(0, 0, 0, 0); /* Fără întunecare inițial */
+    transition: backdrop-filter 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    pointer-events: none; /* Nu permite interacțiunea cu overlay-ul */
+    z-index: 8; /* Asigură că overlay-ul este sub bara de căutare */
+}
+
+/* Stiluri pentru activarea efectului de blur și întunecare */
+#searchBar:hover ~ #blurOverlay,
+#searchBar:focus-within ~ #blurOverlay {
+    backdrop-filter: blur(10px); /* Aplică blur la fundal */
+    background-color: rgba(0, 0, 0, 0.5); /* Adaugă întunecare */
+    pointer-events: all; /* Permite interacțiunea cu overlay-ul */
+}
+
+/* Stiluri adiționale pentru bara de căutare */
+#searchBar:hover,
+#searchBar:focus-within {
+    z-index: 10; /* Asigură că bara de căutare rămâne deasupra overlay-ului în caz de focus sau hover */
+}
+
+/* Stiluri pentru autocomplete */
+#searchInput:-webkit-autofill,
+#searchInput:-webkit-autofill:hover, 
+#searchInput:-webkit-autofill:focus, 
+#searchInput:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--bg) inset !important; /* Culoare fundal personalizată */
+    -webkit-text-fill-color: var(--text) !important; /* Culoare text personalizată */
+    border: 2px solid var(--bg); /* Marginea consistentă */
+    transition: background-color 5000s ease-in-out 0s; /* Înlătură tranziția albă implicită */
+}
+
+/* Asigurare culoare consistentă */
+#searchInput {
+    background-color: var(--bg); /* Fundal inițial */
+    color: var(--text); /* Culoare text */
+}
+
+/* ========================SHORTCUT=================== */
+
+#shortcuts {
+    position: absolute; /* Relativ față de viewport */
+    top: calc(50vh + 60px); /* Poziționat imediat sub #searchBar (50vh + înălțimea barei) */
+    left: 50vw; /* Centrat pe orizontală */
+    transform: translateX(-50%); /* Centrare exactă */
+    display: flex;
+    flex-wrap: wrap; /* Dacă sunt prea multe shortcut-uri */
+    justify-content: center; /* Aliniere centrală */
+    gap: 15px; /* Spațiu între shortcut-uri */
+    z-index: 9; /* Sub bara de căutare */
+    width: 90vw; /* Asigură că nu depășește lățimea ecranului */
+    max-width: 900px; /* Lățime maximă */
+    margin-top: 10px; /* Opțional: spațiu suplimentar */
+}
+
+/* Shortcut-uri pentru ecrane mici */
+@media (max-width: 768px) {
+    #shortcuts {
+        top: calc(50vh + 70px); /* Ajustează pentru ecrane mici */
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    #shortcuts {
+        flex-direction: column; /* Shortcut-urile în coloană */
+        top: calc(50vh + 80px);
+        gap: 8px;
+    }
+}
+
+
+#shortcuts a:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* CSS pentru shortcuturi */
+.shortcut-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.shortcut-container img {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+}
+
+.shortcut-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.shortcut-menu .menu-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    margin-left: 10px;
+}
+
+.shortcut-menu .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    z-index: 10;
+}
+
+.shortcut-menu .menu button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.shortcut-menu .menu button:hover {
+    background: #f0f0f0;
+}
+
+.shortcut-menu:hover .menu {
+    display: block;
+}
+
+/* CSS pentru formular */
+#shortcutForm {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+#shortcutForm input {
+    display: block;
+    margin-bottom: 10px;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#shortcutForm button {
+    margin-right: 10px;
+}
+
+
+
+/* Container principal pentru shortcut-uri */
+#shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+
+/* Container pentru shortcut-uri generale */
+#shortcuts-container {
+    max-width: 900px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px; /* Spațiu față de elementele din partea de sus */
+    margin-bottom: 60px; /* Spațiu față de elementele din partea de jos */
+}
+
+/* Shortcut general */
+.shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+/* Efect hover */
+.shortcut:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Imaginea shortcut-ului */
+.shortcut img {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+}
+
+/* Textul shortcut-ului */
+.shortcut span {
+    font-size: 14px;
+    color: white;
+    text-align: center;
+}
+
+/* Meniu contextual (3 puncte) */
+.shortcut .menu-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+/* Efect hover pe butonul de meniu */
+.shortcut .menu-button:hover {
+    color: white;
+}
+
+/* Shortcut pentru adăugare (+) */
+.add-shortcut {
+    background: rgba(0, 200, 150, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    width: 100px;
+    height: 100px;
+    transition: background 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+}
+
+.add-shortcut:hover {
+    background: rgba(0, 200, 150, 0.5);
+    transform: scale(1.05);
+    color: white;
+}
+
+/* Formular pentru adăugare/editare */
+#shortcut-form-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 100;
+}
+
+#shortcut-form-container.visible {
+    display: flex;
+}
+
+#shortcut-form-wrapper {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+#shortcut-form-wrapper h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+#shortcut-form input {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #333;
+    color: white;
+    font-size: 14px;
+}
+
+#shortcut-form button {
+    padding: 10px 20px;
+    background: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#shortcut-form button:hover {
+    background: #66bb6a;
+}
+
+#shortcut-form button.secondary {
+    background: #e53935;
+}
+
+#shortcut-form button.secondary:hover {
+    background: #f44336;
+}
+#shortcut-form button.danger {
+    background: #e53935;
+    color: white;
+    border: none;
+}
+
+#shortcut-form button.danger:hover {
+    background: #d32f2f;
+}
+
+/* Structură header pentru titlu și butonul X */
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Butonul "X" */
+#close-shortcut {
+    position: absolute;
+    top: -5px; /* Ridică butonul mai sus */
+    right: 0; /* Fixat în dreapta sus */
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    margin: 0; /* Eliminăm eventuale margini implicite */
+    line-height: 1; /* Asigură proporții bune */
+}
+
+#close-shortcut:hover {
+    color: #e53935;
+}
+
+input.error {
+    border: 2px solid #e53935;
+    background: rgba(229, 57, 53, 0.1);
+    color: #e53935;
+}
+/* HIDDE SHORTCUT */
+#toggle-shortcuts-container {
+    text-align: center;
+    margin-top: 12px;
+    z-index: 2;
+    position: relative;
+  }
+  
+  #toggle-shortcuts {
+    padding: 6px 12px;
+    font-size: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.7);
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  
+  #toggle-shortcuts:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+  }
+  

@@ -1,0 +1,103 @@
+* {
+	font-family: 'Lexend Deca', sans-serif;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+html {
+	width: 500px;
+	background-color: rgba(35, 35, 35, 1);
+	color: #c9cbcd;
+}
+
+.container p {
+	text-align: center;
+	font-size: 1.3em;
+	margin: 10px;
+	padding: 0px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.container img {
+  padding: 10px;
+  height: 100px; /* Ajustăm dimensiunile logo-ului */
+  width: 100px;
+  transition: transform 0.3s; /* Adăugăm tranziția pentru efectul de mărire */
+}
+
+.container img:hover {
+  transform: scale(1.1); /* Efectul de mărire când treci cu mouse-ul peste logo */
+}
+
+.text-button-container {
+  text-align: center;
+  margin-top: 10px; /* Spațiu între logo și text */
+}
+
+.hidden-text {
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 1.2em; /* Mărim fontul */
+  font-weight: bold; /* Font bold */
+  color: #ff5733; /* Culore text */
+}
+
+.container:hover .hidden-text {
+  opacity: 1;
+}
+.donate_button {
+	display: flex;
+	position: relative;
+	align-self: center;
+	user-select: none;
+	cursor: pointer;
+	overflow: hidden;
+	margin: 0 0 10px 0;
+	height: 100%;
+	width: 75%;
+	flex-wrap: wrap;
+	flex-direction: column;
+	border-radius: 20px 8px 20px 8px;
+	background-color: rgba(25, 25, 25, 0.8);
+	align-items: center;
+	justify-content: center;
+	transform-origin: bottom;
+	transition: transform 0.2s, height 0.3s;
+}
+
+.donate_button:active {
+	transition: transform 0.1s;
+	transform: scale(0.95);
+}
+
+.donate_text:hover {
+	transition: transform 0.5s;
+	/* font-size: 1.7em; */
+	transform: scale(1.3);
+	color: white;
+	background-color: rgba(10, 10, 10, 1);
+}
+
+.donate_text span {
+	color: red;
+}
+
+.donate_text{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	color: rgba(225, 225, 225);
+	font-size: 1.5em;
+	font-weight: 900;
+	text-decoration: none;
+	background-color: rgba(15, 15, 15, 1);
+	transition: all 0.5s;
+}
